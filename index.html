@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — Qamar | قمر: شكل القمر في أي ليلة وسجل لياليك</title>
+<meta name="description" content="Qamar من Eng Amer Karim: احسب شكل القمر ونسبة إضاءته في أي تاريخ، واكتب ليلة مع القمر.">
+<style>
+:root{--bg:#05060d;--panel:rgba(15,17,30,.8);--line:rgba(160,170,210,.2);--ink:#e9ecf8;--dim:#98a1c0;--moon:#f4e9c8;--gold:#ffd79a;--blue:#8fb4ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#05060d;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(5,6,13,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1020px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.mn{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#fffdf0,#e8dcb4 55%,#a99a6f);box-shadow:0 0 22px rgba(244,233,200,.45);flex:none}
+h1{font-size:15.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11.5px;color:var(--dim)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button.on{color:#151208;background:linear-gradient(135deg,var(--moon),#c9b98a);font-weight:800}
+nav button:hover{color:var(--ink)}
+main{flex:1;max-width:1020px;margin:0 auto;padding:18px 16px 40px;width:100%}
+section{display:none;animation:f .45s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;margin:6px 0 4px}
+.lead{color:var(--dim);font-size:13.5px;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+.stage{position:relative;display:grid;place-items:center;height:320px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,rgba(90,110,180,.18),rgba(5,6,13,.95) 62%);overflow:hidden}
+#moonCv{width:230px;height:230px}
+.kv{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.kv div{flex:1;min-width:92px;background:rgba(8,10,20,.75);border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+.kv b{display:block;font-size:18px;color:var(--gold)}
+.kv span{font-size:10.5px;color:var(--dim)}
+label{display:block;font-size:12px;color:var(--dim);margin:10px 0 4px}
+input,textarea{width:100%;background:rgba(8,10,20,.9);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:9px;font-size:14px;font-family:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--moon)}
+button.go{width:100%;margin-top:12px;padding:12px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--moon),#c9b98a);color:#151208;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+th,td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:right}
+th{font-size:11px;color:var(--dim)}
+.mini{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:5px 10px;font-size:11.5px;cursor:pointer;font-family:inherit}
+.mini:hover{color:var(--moon);border-color:var(--moon)}
+.empty{color:var(--dim);font-size:12.5px;text-align:center;padding:16px;border:1px dashed var(--line);border-radius:12px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:15px;text-align:center;color:var(--dim);font-size:12px}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="shell">
+<header>
+  <div class="bar">
+    <div class="brand"><div class="mn"></div><div style="min-width:0"><h1>Eng Amer Karim — Qamar</h1><div class="tag">قمر · شكل القمر في أي ليلة وسجل لياليك</div></div></div>
+    <nav id="nav">
+      <button data-s="now" class="on">الليلة</button>
+      <button data-s="any">أي تاريخ</button>
+      <button data-s="log">سجل الليالي</button>
+      <button data-s="about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-now" class="on">
+    <h2>الليلة</h2>
+    <p class="lead">شكل القمر ونسبة إضاءته دلوقتي، محسوبين من عمر القمر في دورته.</p>
+    <div class="grid2">
+      <div class="stage"><canvas id="moonCv" width="460" height="460"></canvas></div>
+      <div class="card">
+        <h2 style="font-size:16px;margin-top:0" id="phaseName">—</h2>
+        <div class="kv">
+          <div><b id="kIll">—</b><span>نسبة الإضاءة</span></div>
+          <div><b id="kAge">—</b><span>عمر القمر (يوم)</span></div>
+        </div>
+        <div class="kv">
+          <div><b id="kFull">—</b><span>البدر الجاي</span></div>
+          <div><b id="kNew">—</b><span>المحاق الجاي</span></div>
+        </div>
+        <p class="note" id="noteNow">القمر بيكمل دورة كاملة في ٢٩.٥٣ يوم تقريباً.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-any">
+    <h2>أي تاريخ</h2>
+    <p class="lead">اختار أي يوم — عدّى أو جاي — وشوف القمر كان أو هيكون إزاي.</p>
+    <div class="grid2">
+      <div class="stage"><canvas id="moonCv2" width="460" height="460"></canvas></div>
+      <div class="card">
+        <label>التاريخ</label>
+        <input id="d" type="date">
+        <div class="kv">
+          <div><b id="aName">—</b><span>الطور</span></div>
+          <div><b id="aIll">—</b><span>الإضاءة</span></div>
+        </div>
+        <div class="kv">
+          <div><b id="aAge">—</b><span>عمر القمر</span></div>
+          <div><b id="aDays">—</b><span>بعد عن النهاردة</span></div>
+        </div>
+        <p class="note" id="aNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-log">
+    <h2>سجل الليالي</h2>
+    <p class="lead">اكتب ليلة، والموقع يحفظ معاها شكل القمر في اليوم ده.</p>
+    <div class="grid2">
+      <div class="card">
+        <label>الليلة دي فيها إيه؟</label>
+        <textarea id="txt" rows="4" placeholder="مثال: قعدت على السطح، القمر كان نصه منور والباقي مخفي..."></textarea>
+        <label>التاريخ</label>
+        <input id="ld" type="date">
+        <button class="go" id="save">احفظ الليلة</button>
+        <div class="note" id="msg"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)"><span>لياليك</span><span id="cnt">0</span></div>
+        <div id="list" style="max-height:380px;overflow:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p class="lead">قمر: حاسبة أطوار القمر + سجل ليالي.</p>
+    <div class="card">
+      <p style="margin-top:0">الحساب بسيط ومبني على الدورة الاقترانية (٢٩.٥٣٠٥٨٨٨٥٣ يوم) بداية من محاق معروف، فبيطلع عمر القمر ونسبة إضاءته والطور بالاسم. ده تقريب فلكي مقبول للعرض، مش جدول فلكي دقيق للساعة.</p>
+      <p>الرسم على Canvas: قرص القمر بيتظلل حسب الطور، والحواف ناعمة شوية عشان تبان طبيعية. السجل محفوظ على جهازك في localStorage.</p>
+      <p style="color:var(--dim);font-size:12.5px;margin-bottom:0">Eng Amer Karim — Qamar</p>
+    </div>
+  </section>
+</main>
+<footer>Eng Amer Karim — Qamar · الحساب والرسم والسجل كله جوا متصفحك.</footer>
+</div>
+<script>
+"use strict";
+var SYN=29.530588853, EPOCH=Date.UTC(2000,0,6,18,14); /* known new moon */
+var PHASES=[
+ {max:1.85,n:"محاق"},{max:5.53,n:"هلال متزايد"},{max:9.22,n:"تربيع أول"},{max:12.91,n:"أحدب متزايد"},
+ {max:16.61,n:"بدر"},{max:20.30,n:"أحدب متناقص"},{max:23.99,n:"تربيع أخير"},{max:27.68,n:"هلال متناقص"},{max:29.54,n:"محاق"}
+];
+function ageOf(dateMs){
+  var days=(dateMs-EPOCH)/86400000;
+  var a=days%SYN; if(a<0) a+=SYN; return a;
+}
+function illumOf(age){ return (1-Math.cos(2*Math.PI*age/SYN))/2; }
+function phaseName(age){ for(var i=0;i<PHASES.length;i++){ if(age<=PHASES[i].max) return PHASES[i].n; } return "محاق"; }
+function nextAge(fromMs,target){
+  var a=ageOf(fromMs), d=(target-a+SYN)%SYN;
+  return new Date(fromMs+d*86400000);
+}
+function fmtDate(d){ return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"}); }
+function drawMoon(cv,age){
+  var c=cv.getContext("2d"), W=cv.width, H=cv.height, R=W*0.42, cx=W/2, cy=H/2;
+  c.clearRect(0,0,W,H);
+  /* halo */
+  var g=c.createRadialGradient(cx,cy,R*.8,cx,cy,R*1.5);
+  g.addColorStop(0,"rgba(244,233,200,.22)"); g.addColorStop(1,"rgba(244,233,200,0)");
+  c.fillStyle=g; c.beginPath(); c.arc(cx,cy,R*1.5,0,7); c.fill();
+  /* lit disc */
+  c.save();
+  c.beginPath(); c.arc(cx,cy,R,0,7); c.clip();
+  c.fillStyle="#12141f"; c.fillRect(0,0,W,H);
+  var ill=illumOf(age), waxing=age<SYN/2;
+  var k=Math.cos(2*Math.PI*age/SYN); /* +1 new, -1 full */
+  var litGrad=c.createLinearGradient(cx-R,0,cx+R,0);
+  litGrad.addColorStop(0,"#fdf8e6"); litGrad.addColorStop(1,"#e6d9b3");
+  c.fillStyle=litGrad;
+  c.beginPath();
+  /* terminator: ellipse with rx = |k|*R */
+  var rx=Math.abs(k)*R;
+  if(waxing){ c.arc(cx,cy,R,-Math.PI/2,Math.PI/2,false); }
+  else { c.arc(cx,cy,R,Math.PI/2,-Math.PI/2,false); }
+  c.ellipse(cx,cy,rx,R,0,0,Math.PI, waxing?false:true);
+  c.closePath(); c.fill();
+  /* craters */
+  var craters=[[-.35,-.3,.10],[.28,-.12,.075],[-.12,.32,.085],[.42,.34,.055],[-.5,.12,.05],[.05,-.5,.045]];
+  craters.forEach(function(cr){
+    c.beginPath(); c.arc(cx+cr[0]*R,cy+cr[1]*R,cr[2]*R,0,7);
+    c.fillStyle="rgba(120,110,80,.20)"; c.fill();
+  });
+  c.restore();
+  c.beginPath(); c.arc(cx,cy,R,0,7); c.strokeStyle="rgba(244,233,200,.35)"; c.lineWidth=1.5; c.stroke();
+}
+
+/* bg stars */
+var bg=document.getElementById("bg"), bx=bg.getContext("2d"), st=[];
+function resizeBg(){ bg.width=innerWidth; bg.height=innerHeight; st=[];
+  for(var i=0;i<120;i++) st.push({x:Math.random()*bg.width,y:Math.random()*bg.height,r:Math.random()*1.3+.3,p:Math.random()*6.28}); }
+function drawBg(){
+  var g=bx.createLinearGradient(0,0,0,bg.height); g.addColorStop(0,"#05060d"); g.addColorStop(1,"#0a0c1a");
+  bx.fillStyle=g; bx.fillRect(0,0,bg.width,bg.height);
+  st.forEach(function(s){ s.p+=.012; bx.beginPath(); bx.arc(s.x,s.y,s.r,0,7);
+    bx.fillStyle="rgba(233,236,248,"+(.25+.35*Math.abs(Math.sin(s.p))).toFixed(2)+")"; bx.fill(); });
+  requestAnimationFrame(drawBg);
+}
+
+/* audio */
+var actx=null;
+function blip(f){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==="suspended") actx.resume();
+  var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,actx.currentTime); g.gain.exponentialRampToValueAtTime(.05,actx.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.8);
+  o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.85); }catch(e){} }
+
+var nav=document.getElementById("nav");
+function show(n){
+  [].forEach.call(document.querySelectorAll("main section"),function(s){ s.classList.toggle("on",s.id==="s-"+n); });
+  [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.dataset.s===n); });
+  if(n==="log") renderLog();
+}
+nav.onclick=function(e){ if(e.target.dataset.s){ show(e.target.dataset.s); blip(620); } };
+
+function renderNow(){
+  var now=Date.now(), age=ageOf(now);
+  drawMoon(document.getElementById("moonCv"),age);
+  document.getElementById("phaseName").textContent="النهاردة: "+phaseName(age);
+  document.getElementById("kIll").textContent=Math.round(illumOf(age)*100)+"%";
+  document.getElementById("kAge").textContent=age.toFixed(1);
+  var full=nextAge(now,14.765), nw=nextAge(now,0.01);
+  document.getElementById("kFull").textContent=fmtDate(full);
+  document.getElementById("kNew").textContent=fmtDate(nw);
+  document.getElementById("noteNow").textContent="باقي "+Math.max(0,Math.round((full-now)/86400000))+" يوم للبدر.";
+}
+function renderAny(){
+  var v=document.getElementById("d").value; if(!v) return;
+  var ms=new Date(v+"T21:00:00").getTime(), age=ageOf(ms);
+  drawMoon(document.getElementById("moonCv2"),age);
+  document.getElementById("aName").textContent=phaseName(age);
+  document.getElementById("aIll").textContent=Math.round(illumOf(age)*100)+"%";
+  document.getElementById("aAge").textContent=age.toFixed(1)+" يوم";
+  var diff=Math.round((ms-Date.now())/86400000);
+  document.getElementById("aDays").textContent=(diff===0?"النهاردة":(diff>0?("بعد "+diff+" يوم"):("قبل "+Math.abs(diff)+" يوم")));
+  document.getElementById("aNote").textContent="القمر في "+fmtDate(new Date(ms))+" كان في طور «"+phaseName(age)+"» بإضاءة "+Math.round(illumOf(age)*100)+"%.";
+}
+
+/* journal */
+var KEY="qamar_nights_v1";
+function nights(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+function persist(l){ try{ localStorage.setItem(KEY,JSON.stringify(l)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function renderLog(){
+  var l=nights(), box=document.getElementById("list");
+  document.getElementById("cnt").textContent=l.length;
+  if(!l.length){ box.innerHTML='<div class="empty">لسه مفيش ليالي محفوظة.</div>'; return; }
+  box.innerHTML="";
+  l.forEach(function(n,i){
+    var d=document.createElement("div");
+    d.style.cssText="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:9px;background:rgba(8,10,20,.6)";
+    d.innerHTML='<div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim)"><span>'+fmtDate(new Date(n.date+"T21:00:00"))+'</span><span>'+n.phase+' · '+n.ill+'%</span></div>'+
+      '<div style="font-size:14px;margin-top:4px;white-space:pre-wrap">'+esc(n.text)+'</div>';
+    var b=document.createElement("button"); b.className="mini"; b.textContent="حذف"; b.style.marginTop="7px";
+    b.onclick=function(){ var l2=nights(); l2.splice(i,1); persist(l2); renderLog(); };
+    d.appendChild(b); box.appendChild(d);
+  });
+}
+document.getElementById("save").onclick=function(){
+  var t=document.getElementById("txt").value.trim(), msg=document.getElementById("msg");
+  if(!t){ msg.textContent="اكتب سطر الأول."; return; }
+  var d=document.getElementById("ld").value||new Date().toISOString().slice(0,10);
+  var age=ageOf(new Date(d+"T21:00:00").getTime());
+  var l=nights(); l.unshift({date:d,text:t,phase:phaseName(age),ill:Math.round(illumOf(age)*100)});
+  persist(l); document.getElementById("txt").value=""; msg.textContent="اتحفظت مع طور «"+phaseName(age)+"».";
+  renderLog(); blip(700);
+};
+document.getElementById("d").onchange=renderAny;
+document.getElementById("ld").value=new Date().toISOString().slice(0,10);
+document.getElementById("d").value=new Date().toISOString().slice(0,10);
+resizeBg(); drawBg(); renderNow(); renderAny(); renderLog();
+addEventListener("resize",resizeBg);
+setInterval(renderNow,60000);
+</script>
+</body>
+</html>
